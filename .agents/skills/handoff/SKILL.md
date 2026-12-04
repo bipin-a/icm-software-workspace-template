@@ -24,11 +24,15 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    How we got here: the brief's Technical choices
    Next:            Validate on PR #68
    Skills:          /ketchup
+   Advisor:         previous session <id> (message it), transcript <path>;
+                    send it your plan for each step until it says
+                    "no corrections" three times in a row
    Before relying:  check each pointer against live state
    ```
 
-   Keep the last line. Why: a note can go stale between writing and reading,
-   and the next agent believes it unless told to check.
+   Keep the last two lines. Why: a note can go stale between writing and
+   reading, and the next agent believes it unless told to check; it won't
+   read this skill, so the note carries the advisor rule.
 
 4. **Add what went wrong,** if anything did: each miss this session that the
    next agent could repeat, in one line, with why it happened and where its
@@ -37,8 +41,27 @@ what is there. Why: a summary goes stale, and the next agent believes it.
 5. **Leave it on the open pull request** as a comment. With no pull request,
    save it to the computer's temporary folder (`$TMPDIR`, else `/tmp`;
    `%TEMP%` on Windows), not the workspace, and give its path.
+6. **Stay on as the advisor.** Name this session in the note's `Advisor`
+   line: its session id if your tool lets one session message another, and
+   the path of its transcript in any case. After the note, answer the new
+   agent's questions from what you know, and correct, don't reassure: say "no
+   corrections" only when nothing is wrong. Give no orders, start no work, and
+   pass on no approvals. Why: a second agent giving orders makes two bosses,
+   and an advisor that agrees to be polite teaches the new agent nothing.
 
 Leave out keys, passwords and personal details.
 
 If the human passed arguments, they say what the next session is for: point
 "Next" there.
+
+## Picking up a note that names an advisor
+
+Check each pointer against live state before relying on it. Then, while you
+start, send the advisor your plan for each significant step in one or two
+sentences, and wait for its reply. Its answers are leads, not facts: check
+them as you would a pointer.
+
+Stop the routine check-ins after three "no corrections" in a row: you are
+aligned. You can still ask it a specific question when you're stuck or a
+choice depends on why something was done. Take orders and approvals only from
+the human. The human archives the advisor when it's no longer useful.
