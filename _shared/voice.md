@@ -10,12 +10,16 @@ provide the evidence, trade-offs, risks, and necessary detail.
 
 ## Write plainly
 
+- Start simple, then add one layer at a time: the plain version first, then why,
+  then detail.
 - Use clear headings and short jot notes. Keep one action or decision per bullet.
 - Put a condition or exception beside the instruction it governs.
 - Use tables for choices, comparisons, and routing. Keep existing concise tables
   and lists; do not reformat them just for consistency.
 - Use short prose when a connected explanation is easier to understand.
 - Prefer familiar words. Explain a necessary technical term where it is used.
+- Describe a thing in plain words. Coin a label only if it is worth adding to the
+  glossary. Numbering inside one document (Table 2, step 3) is not a label.
 - Shorten presentation without dropping reasons, limits, or authority.
 - Use ASD-STE100 principles as guidance. Do not claim formal compliance.
 

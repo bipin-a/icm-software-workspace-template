@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
@@ -12,6 +12,7 @@ import {
   hookOutput,
   parseDrift,
   recordDrift,
+  storageRoot,
 } from '../drift-hook.mjs';
 
 const scriptPath = resolve(dirname(fileURLToPath(import.meta.url)), '../drift-hook.mjs');
@@ -22,24 +23,33 @@ async function temporaryRoot(t) {
   return root;
 }
 
-test('recognizes only prompts that start with !drift', () => {
-  assert.deepEqual(parseDrift('!drift'), { category: null, note: null });
-  assert.deepEqual(parseDrift('  !drift Scope revived the rejected option'), {
+test('recognizes only prompts that start with drift:', () => {
+  assert.deepEqual(parseDrift('drift:'), { category: null, note: null });
+  assert.deepEqual(parseDrift('  drift: Scope revived the rejected option'), {
     category: 'scope',
     note: 'revived the rejected option',
   });
-  assert.equal(parseDrift('!drifted'), null);
-  assert.equal(parseDrift('please !drift'), null);
+  assert.deepEqual(parseDrift('Drift:ask'), { category: 'ask', note: null });
+  assert.equal(parseDrift('drifted: the plan'), null);
+  assert.equal(parseDrift('drift in the record'), null);
+  assert.equal(parseDrift('please drift: scope'), null);
   assert.equal(parseDrift('Fix the failing test'), null);
+});
+
+// Claude Code runs a line that starts with `!` as a shell command, so a `!drift`
+// line never reaches the hook. The hook must not suggest that it would.
+test('!drift is not the trigger', () => {
+  assert.equal(parseDrift('!drift'), null);
+  assert.equal(parseDrift('!drift scope reopened the settled option'), null);
 });
 
 test('counts drift per session and keeps each category', async (t) => {
   const root = await temporaryRoot(t);
   const at = new Date('2026-10-28T12:00:00Z');
 
-  await recordDrift(root, { session_id: 'claude-1', prompt: '!drift mocks' }, at);
-  const counter = await recordDrift(root, { session_id: 'claude-1', prompt: '!drift' }, at);
-  await recordDrift(root, { session_id: 'claude-2', prompt: '!drift' }, at);
+  await recordDrift(root, { session_id: 'claude-1', prompt: 'drift: mocks' }, at);
+  const counter = await recordDrift(root, { session_id: 'claude-1', prompt: 'drift:' }, at);
+  await recordDrift(root, { session_id: 'claude-2', prompt: 'drift:' }, at);
 
   assert.equal(counter.count, 2);
   assert.deepEqual(counter.events.map(({ at: time, category }) => ({ time, category })), [
@@ -60,7 +70,7 @@ test('counts drift per session and keeps each category', async (t) => {
 test('accepts alternate field names and keeps session files inside the drift folder', async (t) => {
   const root = await temporaryRoot(t);
 
-  const counter = await recordDrift(root, { sessionId: '../escape', user_prompt: '!drift constraint' });
+  const counter = await recordDrift(root, { sessionId: '../escape', user_prompt: 'drift: constraint' });
 
   assert.equal(driftContext(counter), 'drift: 1 this session (latest: constraint)');
   assert.deepEqual((await readdir(join(root, '.icm/drift'))).sort(), ['__escape', '__escape.json']);
@@ -80,14 +90,14 @@ test('bookmarks the note, git state, and a transcript copy for each drift', asyn
 
   const counter = await recordDrift(root, {
     session_id: 'claude-1',
-    prompt: '!drift mocks hand-wrote the workflow mock again',
+    prompt: 'drift: mocks hand-wrote the workflow mock again',
     cwd: project,
     transcript_path: transcript,
   });
   await writeFile(transcript, '{"turn":1}\n{"turn":2}\n');
   const missing = await recordDrift(root, {
     session_id: 'claude-1',
-    prompt: '!drift',
+    prompt: 'drift:',
     transcript_path: join(project, 'gone.jsonl'),
   });
 
@@ -161,7 +171,7 @@ test('answers a Gemini CLI BeforeAgent input with only one JSON object on stdout
     cwd: transcriptDir,
     hook_event_name: 'BeforeAgent',
     timestamp: '2026-11-06T12:00:00.000Z',
-    prompt: '!drift scope reopened the settled option',
+    prompt: 'drift: scope reopened the settled option',
   });
 
   assert.equal(stderr, '');
@@ -178,7 +188,7 @@ test('answers a Gemini CLI BeforeAgent input with only one JSON object on stdout
   assert.equal(await readFile(join(root, saved.events[0].transcriptSnapshot), 'utf8'), '{"messages":[]}\n');
 });
 
-test('a Gemini CLI prompt without !drift prints nothing', async (t) => {
+test('a Gemini CLI prompt without drift: prints nothing', async (t) => {
   const { root, stdout } = await runHookIn(t, {
     session_id: 'gemini-1',
     hook_event_name: 'BeforeAgent',
@@ -187,4 +197,33 @@ test('a Gemini CLI prompt without !drift prints nothing', async (t) => {
 
   assert.equal(stdout, '');
   await assert.rejects(readdir(join(root, '.icm')), { code: 'ENOENT' });
+});
+
+test('a worktree records drift in the main checkout, which outlives it', async (t) => {
+  const main = await realpath(await temporaryRoot(t));
+  const git = (...args) => promisify(execFile)('git', ['-C', main, '-c', 'user.name=t', '-c', 'user.email=t@example.test', ...args]);
+  await git('init', '-q');
+  await git('commit', '-q', '--allow-empty', '-m', 'start');
+  const worktree = join(main, 'wt');
+  await git('worktree', 'add', '-q', worktree);
+
+  assert.equal(await storageRoot(worktree), main);
+  assert.equal(await storageRoot(main), main);
+
+  const copy = join(worktree, 'tools/icm/drift-hook.mjs');
+  await mkdir(dirname(copy), { recursive: true });
+  await copyFile(scriptPath, copy);
+  await new Promise((resolvePromise, reject) => {
+    const child = execFile('node', [copy], (error) => (error ? reject(error) : resolvePromise()));
+    child.stdin.end(JSON.stringify({ session_id: 'wt-1', cwd: worktree, prompt: 'drift: ask' }));
+  });
+
+  const saved = JSON.parse(await readFile(join(main, '.icm/drift/wt-1.json'), 'utf8'));
+  assert.equal(saved.events[0].cwd, worktree);
+  await assert.rejects(readdir(join(worktree, '.icm')), { code: 'ENOENT' });
+});
+
+test('outside a git checkout, drift stays beside the script', async (t) => {
+  const root = await temporaryRoot(t);
+  assert.equal(await storageRoot(root), root);
 });

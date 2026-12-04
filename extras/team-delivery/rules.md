@@ -23,11 +23,4 @@ not appear both here and in the stage's own table.
 | Source | Load only |
 |---|---|
 | [`proof-tooling.md`](proof-tooling.md) | `Exact-candidate integration gate` |
-
-## direct-repository
-
-| Source | Load only |
-|---|---|
-| [`proof-tooling.md`](proof-tooling.md) | Conditional when full integration proof is required: `Exact-candidate integration gate` |
 | [`proof-tooling.md`](proof-tooling.md) | Conditional for bounded Project prose changes: `Changed-file ICM checks` |
-| [`release-rules.md`](../../workflows/06_release/references/release-rules.md) | Conditional for deployment: `Authority and boundary`; `Plan before writes`; `Execute the authorized plan`; `Verify and decide` |

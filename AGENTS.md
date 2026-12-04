@@ -30,9 +30,9 @@ Current human instructions and accepted decisions take precedence.
 - Follow applicable safeguards for destructive actions, public contracts,
   security, migration, and deployment.
 
-Each stage names its exact rules. Bounded work that needs no stage uses only
-`_shared/engineering/profiles/direct-repository.md#direct-repository` and its
-triggered sections. Domain rules come from `_shared/domain/CONTEXT.md` when needed.
+Each stage names its exact rules. Every change goes through a stage; a small,
+clear fix starts at Build. A question or a read needs no stage. Domain rules
+come from `_shared/domain/CONTEXT.md` when needed.
 
 ICM has one current workflow. Change it in place without preserving older
 workflow identities or compatibility contracts.

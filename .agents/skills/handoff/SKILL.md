@@ -1,0 +1,39 @@
+---
+name: handoff
+description: "Leave a pointer note so a fresh agent can pick up the work. The note says where each fact lives, not what it says. Use for /handoff."
+argument-hint: "What will the next session be used for?"
+disable-model-invocation: true
+---
+
+Hand the work to a fresh agent with a pointer note: it says where to look, not
+what is there. Why: a summary goes stale, and the next agent believes it.
+
+1. **File each fact in its owner first.** A product or technical decision goes
+   in the Project brief's section it settles, an open call in its
+   `## Open questions`, and live state stays on GitHub. With no Project, the
+   pull request owns it. A fact with no owner is a question for the human, not
+   a line in the note.
+2. **Check each fact against live state** before you point to it: the branch,
+   the pull request, its checks. A note written from memory carries stale
+   facts forward.
+3. **Write pointers only.** Each line names a page and heading, a pull
+   request, or a command. Don't copy what that page says. For example:
+
+   ```text
+   Where we are:    PR #68, waiting on Validate
+   How we got here: the brief's Technical choices
+   Next:            Validate on PR #68
+   Skills:          /ketchup
+   ```
+
+4. **Add what went wrong,** if anything did: each miss this session that the
+   next agent could repeat, in one line, with where its fix lives. Guidance
+   only prevents the misses it names.
+5. **Leave it on the open pull request** as a comment. With no pull request,
+   save it to the computer's temporary folder (`$TMPDIR`, else `/tmp`;
+   `%TEMP%` on Windows), not the workspace, and give its path.
+
+Leave out keys, passwords and personal details.
+
+If the human passed arguments, they say what the next session is for: point
+"Next" there.

@@ -155,7 +155,7 @@ test('new source-template copy supports setup and a filled brief without applica
   assert.match((await checkWorkspace(root)).failures.join('\n'), /type: project/);
 });
 
-test('workspace validation detects broken routes, profile selections, and invalid full-gate configuration', kitOnly, async (t) => {
+test('workspace validation detects broken routes, stage rule selections, and invalid full-gate configuration', kitOnly, async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'icm-routing-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await cp(templateRoot, root, { recursive: true, filter: path => !['.git', 'node_modules'].includes(path.split('/').at(-1)) });
@@ -165,11 +165,11 @@ test('workspace validation detects broken routes, profile selections, and invali
   assert.match((await checkWorkspace(root)).failures.join('\n'), /type: project/);
   assert.match((await checkWorkspace(root)).failures.join('\n'), /missing ## Intent/);
   await writeFile(templatePath, template);
-  const profilePath = join(root, '_shared/engineering/profiles/direct-repository.md');
-  const profile = await readFile(profilePath, 'utf8');
-  await writeFile(profilePath, profile.replace('`RULE-SOURCE`', '`RULE-MISSING`'));
+  const buildPath = join(root, 'workflows/03_build/CONTEXT.md');
+  const build = await readFile(buildPath, 'utf8');
+  await writeFile(buildPath, build.replace('`RULE-SOURCE`', '`RULE-MISSING`'));
   assert.match((await checkWorkspace(root)).failures.join('\n'), /RULE-MISSING/);
-  await writeFile(profilePath, profile);
+  await writeFile(buildPath, build);
   const routePath = join(root, 'workflows/CONTEXT.md');
   const route = await readFile(routePath, 'utf8');
   await writeFile(routePath, route.replace('(01_understand/CONTEXT.md)', '(missing/CONTEXT.md)'));

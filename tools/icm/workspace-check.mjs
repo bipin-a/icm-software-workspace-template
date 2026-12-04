@@ -380,11 +380,9 @@ async function teamKitRuleFailures(repositoryRoot) {
   if (body === null) return [];
   const failures = [];
   for (const [, heading] of body.matchAll(/^## (.+)$/gm)) {
-    const target = heading === 'direct-repository'
-      ? '_shared/engineering/profiles/direct-repository.md'
-      : `workflows/${heading}/CONTEXT.md`;
+    const target = `workflows/${heading}/CONTEXT.md`;
     if (!await pathExists(repositoryRoot, target)) {
-      failures.push(`${TEAM_KIT_RULES} section ${heading} names no stage or profile`);
+      failures.push(`${TEAM_KIT_RULES} section ${heading} names no stage`);
       continue;
     }
     failures.push(...await manifestTargetFailures(
@@ -509,7 +507,6 @@ async function rootRouteFailures(repositoryRoot) {
   for (const route of [
     'setup/questionnaire.md',
     'CONTEXT.md',
-    '_shared/engineering/profiles/direct-repository.md#direct-repository',
   ]) {
     if (!agentBody.includes(route)) failures.push(`AGENTS.md must name ${route}`);
   }
@@ -543,13 +540,6 @@ async function workflowFailures(repositoryRoot) {
       }
     }
   }
-  const direct = '_shared/engineering/profiles/direct-repository.md';
-  failures.push(...await manifestTargetFailures(
-    repositoryRoot,
-    direct,
-    { type: 'workflow-stage', context: {} },
-    { path: direct, heading: 'direct-repository' },
-  ));
   for (const path of contextPaths) {
     const relativePath = toRepositoryPath(repositoryRoot, path);
     const body = await readFile(path, 'utf8');
@@ -612,7 +602,7 @@ async function checkWorkspaceInternal(repositoryRoot, { projectSlug, reviewedCom
   failures.push(...await sizeFailures(repositoryRoot, config.size));
   failures.push(...await teamBoundaryFailures(repositoryRoot));
   failures.push(...await teamKitRuleFailures(repositoryRoot));
-  const skills = ['human-call', 'integration-review'];
+  const skills = ['human-call', 'integration-review', 'bro', 'ketchup', 'handoff'];
   if (await pathExists(repositoryRoot, '.agents/skills/to-tickets')) skills.push('to-tickets');
   for (const name of skills) {
     failures.push(...await skillFailures(repositoryRoot, name));

@@ -11,7 +11,7 @@ need them.
 
 | File | Adds |
 |---|---|
-| [`rules.md`](rules.md) | Extra Rules rows for each stage and the direct profile |
+| [`rules.md`](rules.md) | Extra Rules rows for each stage |
 | [`multi-pr-delivery.md`](multi-pr-delivery.md) | Choosing, coordinating, and finishing work split across several PRs |
 | [`delivery-views.md`](delivery-views.md) | Generated delivery status views from GitHub metadata |
 | [`proof-tooling.md`](proof-tooling.md) | The exact-candidate gate and changed-file checks |

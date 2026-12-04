@@ -45,8 +45,8 @@ files are not required. Additional decision documents must earn their place
 and have one canonical owner.
 
 Read only the selected contract, relevant decision documents, and triggered
-headings from its Rules table. Bounded work that needs no stage uses the
-[direct profile](../_shared/engineering/profiles/direct-repository.md#direct-repository).
+headings from its Rules table. Every change goes through a stage; a small,
+clear fix starts at Build. A question or a read needs no stage.
 Apply [decision work](../_shared/engineering/decision-work.md) on every route.
 GitHub and deployment providers own live status; link their evidence without
 copying changing state into the brief.
