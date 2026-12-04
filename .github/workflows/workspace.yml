@@ -1,0 +1,25 @@
+name: Workspace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Check workspace structure
+        run: npm --prefix tools/icm run check
+      - name: Run workspace tests
+        run: npm --prefix tools/icm test
