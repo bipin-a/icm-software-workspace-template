@@ -23,8 +23,8 @@ Enter the earliest stage with an unresolved decision or action; skip stages
 with nothing to decide. A clear bounded fix can start at Build and Validate.
 Reuse completed decisions and proof, and revisit only what new evidence affects.
 Release applies only when requested; Learn applies when evidence earns a correction.
-A solo-size repository has no Assess Readiness or Release stage: decide
-material findings and the finish route in Validate's human check.
+A solo-size repository has no Assess Readiness stage: decide material findings
+and the finish route in Validate's human check, then enter Release if requested.
 
 Each stage has one contract with its own Rules table; a team-size repository adds
 the kit's rows for that stage from `extras/team-delivery/rules.md`. Continue authorized
@@ -45,8 +45,8 @@ files are not required. Additional decision documents must earn their place
 and have one canonical owner.
 
 Read only the selected contract, relevant decision documents, and triggered
-headings from its Rules table. Bounded work that needs no stage uses the
-[direct profile](../_shared/engineering/profiles/direct-repository.md#direct-repository).
+headings from its Rules table. Every change goes through a stage; a small,
+clear fix starts at Build. A question or a read needs no stage.
 Apply [decision work](../_shared/engineering/decision-work.md) on every route.
 GitHub and deployment providers own live status; link their evidence without
 copying changing state into the brief.

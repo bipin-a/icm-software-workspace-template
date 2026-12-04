@@ -8,8 +8,8 @@ status: active
 A workflow stage's Rules table is the only list of rules and references it
 loads; its frontmatter names only brief inputs and execute-only tools. Load
 only the named headings, whole files where a row says so, and triggered
-conditional rows. Bounded work that needs no
-stage uses the [direct profile](profiles/direct-repository.md#direct-repository).
+conditional rows. Every change goes through a stage; a small, clear fix
+starts at Build.
 Root-loaded voice, decision work, and principles also belong to the context.
 A brief may name another exact reference for a demonstrated risk; do not load
 a complete shelf because it exists.

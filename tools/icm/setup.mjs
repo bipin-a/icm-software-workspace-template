@@ -30,7 +30,7 @@ export async function applySize(root, size) {
     }
     const hubPath = 'workflows/CONTEXT.md';
     const hub = await readFile(resolve(root, hubPath), 'utf8');
-    await writeFile(resolve(root, hubPath), hub.replace(/^\| \[0[56]_[a-z-]+\]\(0[56]_[a-z-]+\/CONTEXT\.md\) \|.*\n/gm, ''));
+    await writeFile(resolve(root, hubPath), hub.replace(/^\| \[05_[a-z-]+\]\(05_[a-z-]+\/CONTEXT\.md\) \|.*\n/gm, ''));
     changed.push(hubPath);
     const packagePath = 'tools/icm/package.json';
     const toolPackage = await readJson(root, packagePath);

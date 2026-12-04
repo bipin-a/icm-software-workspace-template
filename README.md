@@ -77,12 +77,32 @@ npm --prefix tools/icm run context -- AGENTS.md CONTEXT.md _shared/voice.md
 ```
 
 The checker validates stage routes, stage-owned rule selections, local links, living briefs,
-the canonical human-call skill and its Claude adapter, and the `GEMINI.md` pointer.
+each canonical skill and its Claude adapter, and the `GEMINI.md` pointer.
 Revision comparison includes working and staged decision documents. It detects
 change; it cannot establish human approval or classify editorial wording.
 
 [`icm.config.json`](icm.config.json) owns the repository size and the
 advisory context-size estimate.
+
+## Commands you type
+
+Four commands run only when the human types them. They answer the most common
+reasons to step in during agent work:
+
+| Command | When to type it |
+|---|---|
+| `/bro` | A reply is dense or full of jargon: redo it in the repository voice |
+| `/ketchup` | You've lost the thread: where we are, how we got here, what needs you |
+| `/handoff` | The chat is long or the work moves to a fresh session: leave a pointer note |
+| `/decision-ladder` | A decision is hard to answer from what you were given: lay it out in 12 parts (`lite` for the short version) |
+
+In Codex, type `$` instead of `/`. Sources and licences:
+[pstack](.agents/skills/pstack.md), [mattpocock/skills](.agents/skills/mattpocock-skills.md). `/decision-ladder` is
+this template's own: in the workspace it came from, the human asked for this
+layout six or more times in one chat even though a standing rule required it,
+so it is a command rather than a rule.
+When an agent misses something it should have done, start your next message
+with `drift:` to record it ([drift records](workflows/07_learn/references/learning-rules.md#drift-records)).
 
 ## Choose a size
 
@@ -90,7 +110,7 @@ Setup asks one question first: is this repository **solo** or **team**?
 
 | Size | Stages | Team kit |
 |---|---|---|
-| Solo: one person, one PR at a time, no deployment pipeline (a take-home, spike, or script) | Understand, Design, Build, Validate, Learn | Removed |
+| Solo: one person, one PR at a time, no deployment pipeline (a take-home, spike, or script) | Understand, Design, Build, Validate, Release, Learn | Removed |
 | Team: several PRs, a full candidate gate, or deployments | All seven | Kept |
 
 ```sh
@@ -98,8 +118,9 @@ npm --prefix tools/icm run setup -- --size solo
 npm --prefix tools/icm run setup -- --size team
 ```
 
-Solo setup deletes `extras/team-delivery/`, the Assess Readiness and Release
-stages, and the `to-tickets` skill. It cannot be undone in place; choose team
+Solo setup deletes `extras/team-delivery/`, the Assess Readiness stage, and the
+`to-tickets` skill. Release stays: a solo repository that ships still needs its
+deployment rules. It cannot be undone in place; choose team
 when unsure. The checker then enforces the chosen size.
 
 ## Team delivery kit

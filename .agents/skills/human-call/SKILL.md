@@ -11,7 +11,7 @@ avoidable user work without crossing a decision or authority boundary.
 ## Establish the decision boundary
 
 Read only the current request, later human corrections, the selected Project or
-direct-work owner, and the evidence needed for the next action.
+the chat and pull request, and the evidence needed for the next action.
 
 - Existing human authority and canonical owners constrain the choice.
 - Preserve the human's explicit requested outcome. Ask only about the newly

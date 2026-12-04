@@ -1,0 +1,5 @@
+interface:
+  display_name: "Decision ladder"
+  short_description: "Lay out one decision in 12 parts"
+policy:
+  allow_implicit_invocation: false

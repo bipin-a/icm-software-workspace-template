@@ -28,7 +28,7 @@ release, use the team kit's multi-PR rules (`extras/team-delivery/multi-pr-deliv
 
 Keep commits focused, understandable, and reversible. Include relevant proof
 with behavior changes; omit unrelated cleanup. Derive reports from Git evidence.
-Use concise imperative subjects. Do not add an automation tool as co-author.
+Use concise imperative subjects.
 
 ## Pull requests are human review surfaces
 

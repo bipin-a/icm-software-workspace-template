@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
@@ -22,8 +22,10 @@ function firstString(input, fields) {
   return '';
 }
 
+// The trigger is `drift:` and not `!drift`: Claude Code runs a line that starts
+// with `!` as a shell command (seen on 2.1.316), so it never reaches a prompt hook.
 export function parseDrift(prompt) {
-  const match = /^\s*!drift(?:\s+(\S+))?(?:\s+([\s\S]*))?$/.exec(prompt);
+  const match = /^\s*drift:(?:\s*(\S+))?(?:\s+([\s\S]*))?$/i.exec(prompt);
   if (!match) return null;
   return {
     category: match[1]?.toLowerCase() ?? null,
@@ -114,6 +116,19 @@ export async function recordDrift(root, input, now = new Date()) {
   return counter;
 }
 
+// Worktrees are deleted with their records, so every checkout of a repository
+// writes to the main checkout: the folder that holds the shared .git directory.
+export async function storageRoot(root) {
+  try {
+    const { stdout } = await run('git', ['-C', root, 'rev-parse', '--path-format=absolute', '--git-common-dir']);
+    const common = stdout.trim();
+    if (basename(common) === '.git') return dirname(common);
+  } catch {
+    // Not a git checkout: keep the records beside the script.
+  }
+  return root;
+}
+
 export function driftContext(counter) {
   const category = counter.events.at(-1)?.category;
   return `drift: ${counter.count} this session${category ? ` (latest: ${category})` : ''}`;
@@ -142,7 +157,7 @@ if (invokedPath === fileURLToPath(import.meta.url)) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
   try {
     const input = JSON.parse(await readStdin());
-    const counter = await recordDrift(root, input);
+    const counter = await recordDrift(await storageRoot(root), input);
     if (counter) console.log(JSON.stringify(hookOutput(input, counter)));
   } catch (error) {
     // A broken counter must never block the human's prompt.
