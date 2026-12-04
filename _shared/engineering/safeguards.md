@@ -264,7 +264,7 @@ hand-copied commit list duplicates GitHub state and can become stale.
 
 Keep commits focused, independently understandable, and revertable where
 practical, with relevant tests beside implementation. Do not mix unrelated
-changes. Never add an agent or automation tool as co-author.
+changes.
 
 **Why:** focused history makes review, integration, diagnosis, and rollback more
 reliable.
