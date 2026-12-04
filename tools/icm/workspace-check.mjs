@@ -602,7 +602,7 @@ async function checkWorkspaceInternal(repositoryRoot, { projectSlug, reviewedCom
   failures.push(...await sizeFailures(repositoryRoot, config.size));
   failures.push(...await teamBoundaryFailures(repositoryRoot));
   failures.push(...await teamKitRuleFailures(repositoryRoot));
-  const skills = ['human-call', 'integration-review', 'bro', 'ketchup', 'handoff'];
+  const skills = ['human-call', 'integration-review', 'bro', 'ketchup', 'handoff', 'decision-ladder'];
   if (await pathExists(repositoryRoot, '.agents/skills/to-tickets')) skills.push('to-tickets');
   for (const name of skills) {
     failures.push(...await skillFailures(repositoryRoot, name));
