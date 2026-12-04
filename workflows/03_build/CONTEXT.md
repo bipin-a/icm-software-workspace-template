@@ -45,6 +45,8 @@ only when its trigger applies.
 | Source | Load only |
 |---|---|
 | [`safeguards.md`](../../_shared/engineering/safeguards.md) | `RULE-RELEVANCE`; `RULE-WORKTREES`; `RULE-SOURCE`; `RULE-CALLER-MEANING`; `RULE-NO-INFERENCE`; `RULE-REPLACE-FIRST`; `RULE-NO-SCAFFOLD`; `RULE-REVIEWABLE-COMMITS`; `RULE-DIFF-TRUTH`; `RULE-WHOLE-TRUTH` |
+| [`safeguards.md`](../../_shared/engineering/safeguards.md) | Conditional when the work starts here, with no earlier stage: `RULE-PLAN-APPROVAL`; `RULE-ARCHITECTURE-DIRECTION` |
+| [`document-review.md`](../../_shared/engineering/document-review.md) | Conditional for document edits: `Review and change`; `Mechanical comparison` |
 | [`safeguards.md`](../../_shared/engineering/safeguards.md) | Conditional when replacing behavior or protection: `RULE-REMOVE-LEGACY`; `RULE-MEANINGFUL-DELETION` |
 | [`safeguards.md`](../../_shared/engineering/safeguards.md) | Conditional for data repair or migration: `RULE-CORRUPT-STATE`; `RULE-MIGRATION-OBJECT-PARITY` |
 | [`safeguards.md`](../../_shared/engineering/safeguards.md) | Conditional for tests: `RULE-TEST-VALUE`; `RULE-DISCRIMINATING-TESTS`; `RULE-PUBLIC-CONTRACT`; `RULE-CONSEQUENCE-TESTS` |

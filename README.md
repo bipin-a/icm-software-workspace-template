@@ -110,7 +110,7 @@ Setup asks one question first: is this repository **solo** or **team**?
 
 | Size | Stages | Team kit |
 |---|---|---|
-| Solo: one person, one PR at a time, no deployment pipeline (a take-home, spike, or script) | Understand, Design, Build, Validate, Learn | Removed |
+| Solo: one person, one PR at a time, no deployment pipeline (a take-home, spike, or script) | Understand, Design, Build, Validate, Release, Learn | Removed |
 | Team: several PRs, a full candidate gate, or deployments | All seven | Kept |
 
 ```sh
@@ -118,8 +118,9 @@ npm --prefix tools/icm run setup -- --size solo
 npm --prefix tools/icm run setup -- --size team
 ```
 
-Solo setup deletes `extras/team-delivery/`, the Assess Readiness and Release
-stages, and the `to-tickets` skill. It cannot be undone in place; choose team
+Solo setup deletes `extras/team-delivery/`, the Assess Readiness stage, and the
+`to-tickets` skill. Release stays: a solo repository that ships still needs its
+deployment rules. It cannot be undone in place; choose team
 when unsure. The checker then enforces the chosen size.
 
 ## Team delivery kit

@@ -14,8 +14,8 @@ second copy of accepted answers. Write decisions to the owners below.
    pipeline, one PR at a time: a take-home, spike, or script) or a **team**
    repository (several PRs, a full candidate gate, or deployments)? Apply the
    answer first with `npm --prefix tools/icm run setup -- --size <solo|team>`.
-   Solo removes the team kit, the Assess Readiness and Release stages, and the
-   to-tickets skill; this cannot be undone in place, so choose team when unsure.
+   Solo removes the team kit, the Assess Readiness stage, and the to-tickets
+   skill, and keeps Release; this cannot be undone in place, so choose team when unsure.
 1. **Identity and outcome:** who uses the workspace, what is being built, who
    owns material decisions, and where does existing application code live?
 2. **Code audience and quality bar:** who reads, maintains, or presents the
@@ -66,7 +66,7 @@ technology or deployment plan is known.
 | Proof commands and environments | Native executable configuration; applicability in `../_shared/engineering/testing-rules.md` |
 | Size, context estimate, and team full-gate phases | `../icm.config.json` |
 | Reusable external inputs | `../_shared/reusable-assets.md` |
-| Deployment procedure and targets | Team size: `../workflows/06_release/references/release-rules.md` and its configured provider owner. Solo size: not applicable |
+| Deployment procedure and targets | `../workflows/06_release/references/release-rules.md` and its configured provider owner |
 | Outcome-specific decisions | Chat/PR for bounded work; one living Project brief when coordination needs it |
 
 ## Verify completion

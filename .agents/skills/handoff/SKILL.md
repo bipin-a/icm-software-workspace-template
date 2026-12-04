@@ -24,11 +24,16 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    How we got here: the brief's Technical choices
    Next:            Validate on PR #68
    Skills:          /ketchup
+   Before relying:  check each pointer against live state
    ```
 
+   Keep the last line. Why: a note can go stale between writing and reading,
+   and the next agent believes it unless told to check.
+
 4. **Add what went wrong,** if anything did: each miss this session that the
-   next agent could repeat, in one line, with where its fix lives. Guidance
-   only prevents the misses it names.
+   next agent could repeat, in one line, with why it happened and where its
+   fix lives. Guidance only prevents the misses it names, and a reason lets
+   the next agent spot the same miss in a new form.
 5. **Leave it on the open pull request** as a comment. With no pull request,
    save it to the computer's temporary folder (`$TMPDIR`, else `/tmp`;
    `%TEMP%` on Windows), not the workspace, and give its path.

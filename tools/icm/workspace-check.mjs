@@ -11,7 +11,6 @@ export const TEAM_KIT_RULES = `${TEAM_KIT}/rules.md`;
 export const TEAM_ONLY_PATHS = [
   TEAM_KIT,
   'workflows/05_assess-readiness',
-  'workflows/06_release',
   '.agents/skills/to-tickets',
   '.claude/skills/to-tickets',
 ];
@@ -602,8 +601,11 @@ async function checkWorkspaceInternal(repositoryRoot, { projectSlug, reviewedCom
   failures.push(...await sizeFailures(repositoryRoot, config.size));
   failures.push(...await teamBoundaryFailures(repositoryRoot));
   failures.push(...await teamKitRuleFailures(repositoryRoot));
-  const skills = ['human-call', 'integration-review', 'bro', 'ketchup', 'handoff', 'decision-ladder'];
-  if (await pathExists(repositoryRoot, '.agents/skills/to-tickets')) skills.push('to-tickets');
+  const skills = ['human-call', 'integration-review'];
+  // The typed commands are habits an adopter may drop: check each only when present.
+  for (const name of ['to-tickets', 'bro', 'ketchup', 'handoff', 'decision-ladder']) {
+    if (await pathExists(repositoryRoot, `.agents/skills/${name}`)) skills.push(name);
+  }
   for (const name of skills) {
     failures.push(...await skillFailures(repositoryRoot, name));
   }

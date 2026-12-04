@@ -63,6 +63,9 @@ decision owner; the skill creates no second decision store.
   minimal proof.
 - Carry decisions through implementation. Documents and draft PRs are
   intermediate unless specifically requested as the deliverable.
+- **Briefing another agent or session:** give the goal and the reason behind
+  it, what is already known, and what done looks like. Leave the method open
+  unless it matters; step-by-step briefs miss what the author didn't foresee.
 - **Documentation budget:** keep progress status in one owner. Write a note
   only when information would otherwise be lost: a decision and its reason, a
   surprise or failure, a measured result, or a deviation from the plan.

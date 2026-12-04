@@ -376,19 +376,20 @@ async function templateCopy(t, name) {
 
 const exists = path => readFile(path).then(() => true, error => error.code === 'EISDIR' || (error.code === 'ENOENT' ? false : Promise.reject(error)));
 
-test('solo setup removes the team kit and leaves a valid five-stage workspace', templateOnly, async t => {
+test('solo setup removes the team kit and leaves a valid six-stage workspace with Release', templateOnly, async t => {
   const root = await templateCopy(t, 'icm-solo-');
   const result = await applySize(root, 'solo');
   assert.ok(result.changed.includes('extras/team-delivery'));
-  for (const path of ['extras/team-delivery', 'workflows/05_assess-readiness', 'workflows/06_release', '.agents/skills/to-tickets', '.claude/skills/to-tickets']) {
+  for (const path of ['extras/team-delivery', 'workflows/05_assess-readiness', '.agents/skills/to-tickets', '.claude/skills/to-tickets']) {
     assert.equal(await exists(join(root, path)), false, `${path} must be removed`);
   }
+  assert.equal(await exists(join(root, 'workflows/06_release')), true, 'a solo repository that ships keeps Release');
   const config = JSON.parse(await readFile(join(root, 'icm.config.json'), 'utf8'));
   assert.equal(config.size, 'solo');
   assert.equal(Object.hasOwn(config, 'candidateGate'), false);
   const hub = await readFile(join(root, 'workflows/CONTEXT.md'), 'utf8');
   assert.deepEqual([...hub.matchAll(/^\| \[(0\d_[a-z-]+)\]/gm)].map(match => match[1]),
-    ['01_understand', '02_design', '03_build', '04_validate', '07_learn']);
+    ['01_understand', '02_design', '03_build', '04_validate', '06_release', '07_learn']);
   const toolPackage = JSON.parse(await readFile(join(root, 'tools/icm/package.json'), 'utf8'));
   assert.equal(Object.hasOwn(toolPackage.scripts, 'delivery'), false);
   assert.doesNotMatch(toolPackage.scripts.test, /extras/);
