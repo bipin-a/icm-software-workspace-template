@@ -48,6 +48,8 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    corrections" only when nothing is wrong. Give no orders, start no work, and
    pass on no approvals. Why: a second agent giving orders makes two bosses,
    and an advisor that agrees to be polite teaches the new agent nothing.
+   The advisor pattern comes from practice: the template's maintainer uses it
+   when handing work from one agent to another.
 
 Leave out keys, passwords and personal details.
 
