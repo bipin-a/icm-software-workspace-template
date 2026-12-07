@@ -94,7 +94,7 @@ reasons to step in during agent work:
 | `/bro` | A reply is dense or full of jargon: redo it in the repository voice |
 | `/ketchup` | You've lost the thread: where we are, how we got here, what needs you |
 | `/handoff` | The chat is long or the work moves to a fresh session: leave a pointer note |
-| `/decision-ladder` | A decision is hard to answer from what you were given: lay it out in 12 parts (`lite` for the short version) |
+| `/decision-ladder` | A decision is hard to answer from what you were given: lay it out in 12 parts (`lite` gives the human-call card) |
 
 In Codex, type `$` instead of `/`. Sources and licences:
 [pstack](.agents/skills/pstack.md), [mattpocock/skills](.agents/skills/mattpocock-skills.md). `/decision-ladder` is

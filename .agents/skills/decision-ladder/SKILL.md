@@ -1,7 +1,7 @@
 ---
 name: decision-ladder
-description: "Lay out one pending decision as a 12-part ladder the human can answer from the reply alone. Pass lite for the short version. Use for /decision-ladder."
-argument-hint: "Which decision? Add lite for the short version."
+description: "Lay out one pending decision as a 12-part ladder the human can answer from the reply alone. Pass lite for the human-call card instead. Use for /decision-ladder."
+argument-hint: "Which decision? Add lite for the human-call card."
 disable-model-invocation: true
 ---
 
@@ -33,8 +33,9 @@ in a few words when a part doesn't apply.
 End with one direct question the human can answer without opening another
 file, and say what the answer authorizes and what stays outside it.
 
-**Lite:** if the human passed `lite`, give only parts 1, 5, 6, 8 and the
-question, about 80 words.
+**Lite:** if the human passed `lite`, give the human-call skill's card instead,
+as its "Present one answerable call" section describes. Why: one short format
+has one owner, so the two can't drift apart.
 
 One decision per ladder. If several wait, give the most consequential one and
 list the others in one line each at the end.
