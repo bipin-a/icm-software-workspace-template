@@ -82,6 +82,6 @@ transcript runs to megabytes, and reading it fills your context before the
 work starts.
 
 Stop the routine reviews after three replies in a row with nothing to add:
-you are aligned. You can still ask it a specific question when you're stuck or a
-choice depends on why something was done. Take orders and approvals only from
+you are aligned. You can still ask it a specific question when you're stuck or
+a choice depends on why something was done. Take orders and approvals only from
 the human. The human archives the advisor when it's no longer useful.
