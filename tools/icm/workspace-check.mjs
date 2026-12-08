@@ -446,6 +446,7 @@ async function skillFailures(repositoryRoot, name) {
   const failures = [];
   const canonical = `.agents/skills/${name}/SKILL.md`;
   const adapter = `.claude/skills/${name}/SKILL.md`;
+  const descriptions = {};
   for (const path of [canonical, adapter]) {
     const body = await optionalRead(repositoryRoot, path);
     if (!body) {
@@ -457,10 +458,16 @@ async function skillFailures(repositoryRoot, name) {
       if (metadata.name !== name) failures.push(`${path} must declare name: ${name}`);
       if (typeof metadata.description !== 'string' || !metadata.description.trim()) {
         failures.push(`${path} must describe when to use the skill`);
+      } else {
+        descriptions[path] = metadata.description.trim();
       }
     } catch (error) {
       failures.push(error.message);
     }
+  }
+  // Each tool decides when to start the skill from its own copy of the description.
+  if (descriptions[canonical] && descriptions[adapter] && descriptions[canonical] !== descriptions[adapter]) {
+    failures.push(`${adapter} description must match ${canonical}`);
   }
   for (const path of [adapter, ...(name === 'human-call' ? ['_shared/engineering/decision-work.md', '_shared/engineering/safeguards.md'] : [])]) {
     const body = await optionalRead(repositoryRoot, path);

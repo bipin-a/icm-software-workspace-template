@@ -243,6 +243,8 @@ test('human-call wiring rejects missing skills, wrong owners, and lost shared ro
   }
   const adapterPath = join(root, adapter);
   const original = await readFile(adapterPath, 'utf8');
+  await writeFile(adapterPath, original.replace(/^description:.*$/m, 'description: Use for anything.'));
+  assert.ok((await checkWorkspace(root)).failures.some(failure => failure.includes(`${adapter} description must match`)));
   await writeFile(adapterPath, original.replace('../../../.agents/', '../../../.agents/skills/../').replace('This adapter owns no decision procedure.', 'The linked skill owns the procedure.'));
   assert.deepEqual((await checkWorkspace(root)).failures, [], 'equivalent link spelling and prose are not policy drift');
 });
