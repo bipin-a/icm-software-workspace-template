@@ -18,18 +18,20 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    facts forward.
 3. **Write pointers only.** Each line names a page and heading, a pull
    request, or a command. Don't copy what that page says. One exception: the
-   human's own words that the next step depends on and that live only in this
-   chat. Quote those, briefly, each with its date. Why: their only owner is
-   the transcript, and a pointer into it sends the next agent into the whole
-   file. For example:
+   human's words that the next step depends on, that live only in this chat,
+   and that step 1 can't file yet, such as an answer still to confirm. Quote
+   each in one sentence with its date; the leave-out rule below still applies.
+   Why: their only owner is the transcript, and a pointer into it sends the
+   next agent into the whole file. For example:
 
    ```text
    Where we are:    PR #68, waiting on Validate
    How we got here: the brief's Technical choices
    Next:            Validate on PR #68
    Skills:          /ketchup
+   Human's words:   "Ship it once Validate passes" (2026-12-07)
    Advisor:         previous session <id> (message it); transcript <path>,
-                    only for a helper agent to search for a named quote;
+                    only to search for a quote, never to read whole;
                     send it your plan for each step until it says
                     "no corrections" three times in a row
    Before relying:  check each pointer against live state
@@ -48,8 +50,7 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    `%TEMP%` on Windows), not the workspace, and give its path.
 6. **Stay on as the advisor.** Name this session in the note's `Advisor`
    line: its session id if your tool lets one session message another, and
-   the path of its transcript in any case, marked as a file to search, not to
-   read. After the note, answer the new
+   the path of its transcript in any case. After the note, answer the new
    agent's questions from what you know, and correct, don't reassure: say "no
    corrections" only when nothing is wrong. Give no orders, start no work, and
    pass on no approvals. Why: a second agent giving orders makes two bosses,
@@ -69,10 +70,12 @@ start, send the advisor your plan for each significant step in one or two
 sentences, and wait for its reply. Its answers are leads, not facts: check
 them as you would a pointer.
 
-Ask the advisor rather than read its transcript. When you need a quote it
-can't give, have a helper agent search the transcript for it and bring back
-only the quote and its date. Why: a long session's transcript runs to
-megabytes, and reading it fills your context before the work starts.
+Ask the advisor rather than read its transcript. When you need the human's
+words and the advisor can't give them, or is archived, search the transcript
+for them: with a helper agent if your tool has one, else with a text search
+such as `grep`. Bring back only the quote and its date. Why: a long session's
+transcript runs to megabytes, and reading it fills your context before the
+work starts.
 
 Stop the routine check-ins after three "no corrections" in a row: you are
 aligned. You can still ask it a specific question when you're stuck or a
