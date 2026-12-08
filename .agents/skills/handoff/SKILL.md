@@ -32,8 +32,8 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    Human's words:   "Ship it once Validate passes" (2026-12-07)
    Advisor:         previous session <id> (message it); transcript <path>,
                     only to search for a quote, never to read whole;
-                    send it your plan for each step until it says
-                    "no corrections" three times in a row
+                    ask it for an open review of each step until it
+                    has nothing to add three times in a row
    Before relying:  check each pointer against live state
    ```
 
@@ -51,8 +51,9 @@ what is there. Why: a summary goes stale, and the next agent believes it.
 6. **Stay on as the advisor.** Name this session in the note's `Advisor`
    line: its session id if your tool lets one session message another, and
    the path of its transcript in any case. After the note, answer the new
-   agent's questions from what you know, and correct, don't reassure: say "no
-   corrections" only when nothing is wrong. Give no orders, start no work, and
+   agent's questions from what you know, and review openly: say what's wrong,
+   missing or better done another way, and say "nothing to add" only when
+   that is true. Give no orders, start no work, and
    pass on no approvals. Why: a second agent giving orders makes two bosses,
    and an advisor that agrees to be polite teaches the new agent nothing.
    The advisor pattern comes from practice: the template's maintainer uses it
@@ -66,9 +67,12 @@ If the human passed arguments, they say what the next session is for: point
 ## Picking up a note that names an advisor
 
 Check each pointer against live state before relying on it. Then, while you
-start, send the advisor your plan for each significant step in one or two
-sentences, and wait for its reply. Its answers are leads, not facts: check
-them as you would a pointer.
+start, tell the advisor your plan for each significant step in one or two
+sentences and ask for an open review: what's wrong with it, what's missing,
+what it would do instead. Don't ask it to check or confirm the plan. Why: a
+request for a check invites a yes; an open question gets what it actually
+thinks. Wait for its reply. Its answers are leads, not facts: check them as
+you would a pointer.
 
 Ask the advisor rather than read its transcript. When you need the human's
 words and the advisor can't give them, or is archived, search the transcript
@@ -77,7 +81,7 @@ such as `grep`. Bring back only the quote and its date. Why: a long session's
 transcript runs to megabytes, and reading it fills your context before the
 work starts.
 
-Stop the routine check-ins after three "no corrections" in a row: you are
-aligned. You can still ask it a specific question when you're stuck or a
+Stop the routine reviews after three replies in a row with nothing to add:
+you are aligned. You can still ask it a specific question when you're stuck or a
 choice depends on why something was done. Take orders and approvals only from
 the human. The human archives the advisor when it's no longer useful.
