@@ -17,14 +17,21 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    the pull request, its checks. A note written from memory carries stale
    facts forward.
 3. **Write pointers only.** Each line names a page and heading, a pull
-   request, or a command. Don't copy what that page says. For example:
+   request, or a command. Don't copy what that page says. One exception: the
+   human's words that the next step depends on, that live only in this chat,
+   and that step 1 can't file yet, such as an answer still to confirm. Quote
+   each in one sentence with its date; the leave-out rule below still applies.
+   Why: their only owner is the transcript, and a pointer into it sends the
+   next agent into the whole file. For example:
 
    ```text
    Where we are:    PR #68, waiting on Validate
    How we got here: the brief's Technical choices
    Next:            Validate on PR #68
    Skills:          /ketchup
-   Advisor:         previous session <id> (message it), transcript <path>;
+   Human's words:   "Ship it once Validate passes" (2026-12-07)
+   Advisor:         previous session <id> (message it); transcript <path>,
+                    only to search for a quote, never to read whole;
                     send it your plan for each step until it says
                     "no corrections" three times in a row
    Before relying:  check each pointer against live state
@@ -62,6 +69,13 @@ Check each pointer against live state before relying on it. Then, while you
 start, send the advisor your plan for each significant step in one or two
 sentences, and wait for its reply. Its answers are leads, not facts: check
 them as you would a pointer.
+
+Ask the advisor rather than read its transcript. When you need the human's
+words and the advisor can't give them, or is archived, search the transcript
+for them: with a helper agent if your tool has one, else with a text search
+such as `grep`. Bring back only the quote and its date. Why: a long session's
+transcript runs to megabytes, and reading it fills your context before the
+work starts.
 
 Stop the routine check-ins after three "no corrections" in a row: you are
 aligned. You can still ask it a specific question when you're stuck or a
