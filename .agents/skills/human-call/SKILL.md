@@ -52,16 +52,29 @@ If the answer would not change the next action, do not ask the question.
 ## Present one answerable call
 
 Stop dependent work, finish safe bounded evidence gathering, and present only
-the most consequential unresolved call. Use a compact form suitable to the
-choice; headings are optional. Include:
+the most consequential unresolved call, in these 12 parts. Why: a call that
+arrives as a bare line or a dense card can't be answered without digging, and
+the human should be able to decide from the reply alone. Check each fact against
+its owner this session. Keep each part short; a part that doesn't apply says so
+in a few words.
 
-1. The accepted basis and concrete evidence.
-2. The decision needed and why it is needed now.
-3. Credible options, including the smallest compliant option.
-4. The concrete consequence of each materially different answer.
-5. A recommendation, its reason, and what it gives up.
-6. What the answer authorizes and what remains outside its scope.
-7. One direct question the human can answer without opening another file.
+1. **Context:** what this is about, in one or two sentences.
+2. **How it came up:** the story, briefly.
+3. **Why it matters:** what it changes for users or the project.
+4. **What a good answer looks like:** the outcome wanted, whichever option wins.
+5. **Options, each with its cost,** including the smallest compliant option.
+6. **Your pick and why,** and what it gives up.
+7. **What's waiting on it,** and whether waiting costs more than time.
+8. **Can it be undone?**
+9. **What it touches that's already decided,** so no earlier decision is
+   reversed without the human knowing.
+10. **How we know:** the evidence behind each claim, and where it came from.
+11. **Who else has a say,** if anyone.
+12. **A picture where it helps:** a screenshot or a small diagram. Leave it out
+    when words are clearer.
+
+End with one direct question the human can answer without opening another
+file, and say what the answer authorizes and what stays outside it.
 
 Ground options in inspected owners and known operations. Do not invent a move,
 migration, repair, or compatibility path merely to make a choice symmetrical.

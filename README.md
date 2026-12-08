@@ -94,13 +94,14 @@ reasons to step in during agent work:
 | `/bro` | A reply is dense or full of jargon: redo it in the repository voice |
 | `/ketchup` | You've lost the thread: where we are, how we got here, what needs you |
 | `/handoff` | The chat is long or the work moves to a fresh session: leave a pointer note |
-| `/decision-ladder` | A decision is hard to answer from what you were given: lay it out in 12 parts (`lite` gives the human-call card) |
+| `/decision-ladder` | A decision is hard to answer from what you were given: lay it out again in human-call's 12 parts |
 
 In Codex, type `$` instead of `/`. Sources and licences:
 [pstack](.agents/skills/pstack.md), [mattpocock/skills](.agents/skills/mattpocock-skills.md). `/decision-ladder` is
 this template's own: in the workspace it came from, the human asked for this
 layout six or more times in one chat even though a standing rule required it,
-so it is a command rather than a rule.
+so it is a command as well as the rule: the 12 parts are human-call's default
+card.
 When an agent misses something it should have done, start your next message
 with `drift:` to record it ([drift records](workflows/07_learn/references/learning-rules.md#drift-records)).
 
