@@ -1,7 +1,7 @@
 ---
 name: decision-ladder
-description: "Lay out one pending decision as a 12-part ladder the human can answer from the reply alone. Pass lite for the human-call card instead. Use for /decision-ladder."
-argument-hint: "Which decision? Add lite for the human-call card."
+description: "Lay out one pending decision as the 12-part ladder the human can answer from the reply alone. Use for /decision-ladder."
+argument-hint: "Which decision?"
 disable-model-invocation: true
 ---
 
