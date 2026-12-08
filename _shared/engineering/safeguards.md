@@ -136,8 +136,12 @@ Obtain human approval before deleting behavior, contracts, safety, operations,
 compatibility, safeguards, or documented decisions. Behavior-preserving
 mechanical cleanup does not require a separate approval.
 
+Editing, skipping, or deleting an existing test or check, or loosening its
+threshold, also removes protection. Name each one and its reason in the PR.
+Unless the contract changed or the test was wrong, get approval first.
+
 **Why:** deletion can remove an operational or product contract even when the code
-change looks mechanical.
+change looks mechanical, and a failing check can be made to pass by weakening it.
 
 ### RULE-CONTRADICTIONS — Surface disagreement instead of choosing silently
 
