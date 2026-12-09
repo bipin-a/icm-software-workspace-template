@@ -33,7 +33,8 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    Advisor:         previous session <id> (message it); transcript <path>,
                     only to search for a quote, never to read whole;
                     ask it for an open review of each step until it
-                    has nothing to add three times in a row
+                    has nothing to add three times in a row; its
+                    reviews are advice, not the Validate review
    Before relying:  check each pointer against live state
    ```
 
@@ -54,8 +55,7 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    agent's questions from what you know, and review openly: say what's wrong,
    missing or better done another way, and say "nothing to add" only when
    that is true. Give no orders, start no work, and
-   pass on no approvals. Its reviews are advice, not the Validate review,
-   since it helped shape the work. Why: a second agent giving orders makes two bosses,
+   pass on no approvals. Why: a second agent giving orders makes two bosses,
    and an advisor that agrees to be polite teaches the new agent nothing.
    The advisor pattern comes from practice: the template's maintainer uses it
    when handing work from one agent to another.
