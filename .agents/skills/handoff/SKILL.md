@@ -33,7 +33,8 @@ what is there. Why: a summary goes stale, and the next agent believes it.
    Advisor:         previous session <id> (message it); transcript <path>,
                     only to search for a quote, never to read whole;
                     ask it for an open review of each step until it
-                    has nothing to add three times in a row
+                    has nothing to add three times in a row; its
+                    reviews are advice, not the Validate review
    Before relying:  check each pointer against live state
    ```
 

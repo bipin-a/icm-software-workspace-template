@@ -1,8 +1,32 @@
 # Validation review rules
 
-This file owns the baseline review and conditional evidence angles for candidates
-and the finding evaluation used by Project and direct reviews. Shared testing
-rules and safeguards retain their own requirements.
+This file owns who reviews and how its verdict is posted, the baseline review
+and conditional evidence angles for candidates, and the finding evaluation used
+by Project and direct reviews. Shared testing rules and safeguards retain their
+own requirements.
+
+## Reviewer
+
+- **Who:** a fresh session or helper agent that neither wrote nor shaped the
+  change. An advisor the author consulted, or a helper that drafted part of
+  it, doesn't count. A reviewer may re-check the fixes to its own findings.
+- **Model:** an instance names its reviewer model in this bullet; until then,
+  the author's model or a smaller one, not the largest available by default.
+  Why: a review on every pull request adds up, and its cost depends on the
+  model. This rule relies on the fresh session, not a different model, for
+  independence.
+- **Brief:** as "Briefing another agent or session" in
+  [decision work](../../../_shared/engineering/decision-work.md) says.
+- **Sources:** it checks each of the PR's factual claims, and each quote,
+  count and citation in changed prose, at its source: a quote of the human
+  against what they typed, a fact against its owner. A record that repeats
+  the claim, such as the author's brief or summary, is not a source. If it
+  can't see the human's words, it searches the transcript or marks the quote
+  unchecked.
+- **Verdict:** posted on the PR unedited, naming the reviewer's model and the
+  head it read. If the author posts it, the comment says so and quotes it.
+  Leave out what may not appear on the PR, such as private names or data,
+  and say what was left out.
 
 ## Baseline review
 
