@@ -21,6 +21,8 @@ rules and safeguards retain their own requirements.
   human's words, it searches the transcript or marks the quote unchecked.
 - **Verdict:** posted on the PR unedited, naming the reviewer's model and the
   head it read. If the author posts it, the comment says so and quotes it.
+  Leave out what may not appear on the PR, such as private names or data,
+  and say what was left out.
 
 ## Baseline review
 
