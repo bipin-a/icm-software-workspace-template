@@ -20,7 +20,7 @@ Do not load unrelated Projects, stages, or complete reference libraries.
 ## Process
 
 1. Pin candidate and decision revisions. Compare subsequent edits with the tested revision and repeat only affected proof.
-2. Apply baseline review and triggered angles, by a reviewer that neither wrote nor shaped the change: a fresh session at least, never an advisor the author consulted, and a different model where one is available. It checks each claim at its source: a quote of the human against what they typed, a fact against its owner, never against another record that repeats it. Post its verdict on the PR, naming its model and the head it read. Verify suspected defects at their owning seams. Record actionable findings using Finding format, or a clean review with coverage and omissions.
+2. Apply baseline review and triggered angles, by a reviewer as [Reviewer](references/review-rules.md#reviewer) sets out, which also says how its verdict reaches the PR. Verify suspected defects at their owning seams. Record actionable findings using Finding format, or a clean review with coverage and omissions.
 3. Route material findings needing a decision to Assess Readiness before proof that a required correction would invalidate. Review evidence does not authorize scope expansion.
 4. For each criterion or coherent group, name distinguishing state, action, observable consequence, environment, data, and reset constraints. Use the narrowest meaningful check; add browser, lifecycle, migration, failure, security, or performance proof only when earned. Prove assembled behavior for combined delivery.
 5. Establish whether accepted work or repository policy requires full integration proof. If not, record a scoped N/A. If required, resolve premature corrections, then run the repository's full proof once on the exact candidate; a team setup uses the candidate gate its kit adds to this stage. Disabled configuration or PR prose cannot waive required proof.
@@ -45,7 +45,7 @@ only when its trigger applies.
 | Source | Load only |
 |---|---|
 | [`safeguards.md`](../../_shared/engineering/safeguards.md) | `RULE-TEST-VALUE`; `RULE-DISCRIMINATING-TESTS`; `RULE-PUBLIC-CONTRACT`; `RULE-CONSEQUENCE-TESTS`; `RULE-CONTRADICTIONS`; `RULE-DIFF-TRUTH`; `RULE-WHOLE-TRUTH` |
-| [`review-rules.md`](references/review-rules.md) | `Baseline review`; `Conditional angles`; `Finding format` |
+| [`review-rules.md`](references/review-rules.md) | `Reviewer`; `Baseline review`; `Conditional angles`; `Finding format` |
 | [`review-rules.md`](references/review-rules.md) | Conditional for ICM Markdown: `ICM Markdown review` |
 | [`testing-rules.md`](../../_shared/engineering/testing-rules.md) | `Earn each test`; `Prove the right cause at a stable boundary`; `Use the efficient proof sequence`; `Focused repository commands` |
 | [`testing-rules.md`](../../_shared/engineering/testing-rules.md) | Conditional for tests: `Reuse test infrastructure without centralizing scenarios` |

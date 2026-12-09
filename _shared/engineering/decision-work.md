@@ -68,8 +68,9 @@ decision owner; the skill creates no second decision store.
   unless it matters; step-by-step briefs miss what the author didn't foresee.
   A reviewer is the exception: give it the exact candidate and the
   acceptance, not the author's reasoning or verdict, and ask what it finds,
-  not to check points you list. Why: a reviewer handed the author's
-  conclusions or list tends to confirm them and miss what the author missed.
+  not to check points of your own. The stage's review angles still apply.
+  Why: a reviewer handed the author's conclusions or points tends to confirm
+  them and miss what the author missed.
 - **Documentation budget:** keep progress status in one owner. Write a note
   only when information would otherwise be lost: a decision and its reason, a
   surprise or failure, a measured result, or a deviation from the plan.

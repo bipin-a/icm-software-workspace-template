@@ -4,6 +4,24 @@ This file owns the baseline review and conditional evidence angles for candidate
 and the finding evaluation used by Project and direct reviews. Shared testing
 rules and safeguards retain their own requirements.
 
+## Reviewer
+
+- **Who:** a fresh session that neither wrote nor shaped the change. An
+  advisor the author consulted, or a helper that drafted part of it, doesn't
+  count. A reviewer may re-check the fixes to its own findings.
+- **Model:** the one the instance's delivery rules name for review; with none
+  named, a different model from the author's where one is available. Why: a
+  review on every pull request adds up, and its cost depends on the model.
+- **Brief:** as "Briefing another agent or session" in
+  [decision work](../../../_shared/engineering/decision-work.md) says.
+- **Sources:** it checks each quote, count, citation and stated fact in the
+  change and its PR at its source: a quote of the human against what they
+  typed, a fact against its owner. Another record that repeats it, such as
+  the author's brief or summary, is not a source. If it can't see the
+  human's words, it searches the transcript or marks the quote unchecked.
+- **Verdict:** posted on the PR unedited, naming the reviewer's model and the
+  head it read. If the author posts it, the comment says so and quotes it.
+
 ## Baseline review
 
 For every candidate, assess:
