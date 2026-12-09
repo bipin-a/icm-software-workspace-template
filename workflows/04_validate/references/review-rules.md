@@ -20,8 +20,9 @@ own requirements.
 - **Sources:** it checks each of the PR's factual claims, and each quote,
   count and citation in changed prose, at its source: a quote of the human
   against what they typed, a fact against its owner. A record that repeats
-  the claim, such as the author's brief or summary, is not a source. If it can't see
-  the human's words, it searches the transcript or marks the quote unchecked.
+  the claim, such as the author's brief or summary, is not a source. If it
+  can't see the human's words, it searches the transcript or marks the quote
+  unchecked.
 - **Verdict:** posted on the PR unedited, naming the reviewer's model and the
   head it read. If the author posts it, the comment says so and quotes it.
   Leave out what may not appear on the PR, such as private names or data,
