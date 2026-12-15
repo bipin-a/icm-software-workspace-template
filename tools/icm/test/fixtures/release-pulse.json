@@ -1,0 +1,79 @@
+{
+  "release": "Saved searches",
+  "snapshot": "Fictional example · a12bc34 · 4 May 2026, 10:00 UTC · deployment unknown",
+  "parts": [
+    {"id":"reader","group":"People","name":"Reader","file":"Person","today":"Opens a bookmark","after":"Opens a bookmark"},
+    {"id":"panel","group":"Interface","name":"Search panel","file":"ui/search.ts","today":"Replaces filters on every reply","after":"Applies only valid results"},
+    {"id":"warning","group":"Interface","name":"Missing search notice","file":"ui/notice.ts","today":null,"after":"Explains a missing result"},
+    {"id":"api","group":"Service","name":"Search service","file":"server/search.ts","today":"Returns an empty result on a miss","after":"Distinguishes missing and empty results"},
+    {"id":"fallback","group":"Storage","name":"Empty fallback","file":"db/defaults.ts","today":"Turns a miss into an empty search","after":null},
+    {"id":"store","group":"Storage","name":"Saved filters","file":"db/searches.sql","today":"Looks up a reader’s filters","after":"Looks up a reader’s filters"}
+  ],
+  "rows": [
+    {
+      "id":"A", "title":"Distinguish missing searches", "state":"Building", "source":"PR #42", "after":[],
+      "problem":"A deleted bookmark looks like a valid search with no filters.",
+      "chain":["The lookup finds no record.","The fallback supplies an empty search.","The service reports success."],
+      "cause":"The fallback hides the missing record.", "fix":"Remove the fallback and return 404 for a missing search.",
+      "check":"A saved search with no filters still opens. A deleted one returns 404.", "unknowns":[],
+      "trace":{"cause":"fallback","fix":"api","visible":"panel","also":["store"],
+        "paths":[
+          {"when":"today","kind":"failure","label":"Deleted bookmark","steps":[
+            ["panel","api","Open saved ID"],["api","store","Read filters"],["store","api","No match"],
+            ["api","fallback","Supply defaults"],["fallback","api","Empty search"],["api","panel","200 · No filters"]
+          ]},
+          {"when":"after","kind":"normal","label":"Existing bookmark","steps":[
+            ["panel","api","Open saved ID"],["api","store","Read filters"],["store","api","Saved filters"],["api","panel","200 · Apply filters"]
+          ]},
+          {"when":"after","kind":"failure","label":"Deleted bookmark","steps":[
+            ["panel","api","Open saved ID"],["api","store","Read filters"],["store","api","No match"],["api","panel","404 · Missing"]
+          ]}
+        ]}
+    },
+    {
+      "id":"B", "title":"Keep the current filters", "state":"Proposed", "source":"Issue #43 · deleted bookmark reproduction", "after":["A"],
+      "problem":"Opening a deleted bookmark clears the reader’s current filters.",
+      "chain":["The reader opens an old link.","The service returns an empty search.","The panel replaces the reader’s filters."],
+      "cause":"The panel applies every response.", "fix":"Handle a missing result before replacing filters.",
+      "check":"The reader can tell the search is gone and can recover their previous view.",
+      "unknowns":["How often do readers use deleted bookmarks?"],
+      "ways":[
+        {"option":"Keep filters","cost":"The address still points to the deleted search."},
+        {"option":"Clear filters","cost":"Readers must rebuild their previous view."},
+        {"option":"Ask each time","cost":"Adds a prompt on every missing link."}
+      ],
+      "pick":{"option":"Keep filters","why":"Preserves the reader’s work without an extra prompt."},
+      "ladder":{
+        "question":"What should happen to the current filters when a bookmark is missing?",
+        "stakes":"Clearing filters can undo several minutes of work.",
+        "waiting":"The notice and keyboard checks depend on the chosen behavior.",
+        "undo":"The panel can change later without a data migration.",
+        "prior":"Keep the missing result distinct from an empty saved search.",
+        "people":"The search owner chooses the behavior.",
+        "scope":"The answer selects panel behavior only. Release approval stays separate."
+      },
+      "trace":{"cause":"panel","fix":"panel","visible":"reader","also":["api","warning"],
+        "paths":[
+          {"when":"today","kind":"failure","label":"Filters lost","steps":[
+            ["reader","panel","Open old link"],["panel","api","Get saved search"],["api","panel","200 · Empty search"],["panel","reader","Clear filters"]
+          ]},
+          {"when":"after","kind":"failure","label":"Keep filters","steps":[
+            ["reader","panel","Open old link"],["panel","api","Get saved search"],["api","panel","404 · Missing"],["panel","warning","Keep filters and explain"],["warning","reader","Show notice"]
+          ]},
+          {"when":"after","kind":"alternative","label":"Ask each time","steps":[
+            ["reader","panel","Open old link"],["panel","api","Get saved search"],["api","panel","404 · Missing"],["panel","warning","Offer a choice"],["warning","reader","Keep or clear?"]
+          ]}
+        ]}
+    },
+    {
+      "id":"C","title":"Check empty searches","state":"Planned","source":"Issue #44","after":["A"],
+      "problem":"A valid empty search could trigger a warning.","chain":["Save without filters.","Open that bookmark."],
+      "cause":"Empty results resemble a miss.","fix":"Check the response status.","check":"No warning appears on a valid empty search.","unknowns":[]
+    },
+    {
+      "id":"D","title":"Verify keyboard recovery","state":"Planned","source":"Issue #45","after":["B","C"],
+      "problem":"A dismissed notice can leave focus on the page body.","chain":["Open a deleted bookmark.","Press Escape."],
+      "cause":"The focused notice disappears.","fix":"Restore focus to the search field.","check":"Tab moves to the next filter.","unknowns":["Which browsers need a manual check?"]
+    }
+  ]
+}
