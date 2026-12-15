@@ -1,0 +1,46 @@
+{
+  "release": "Saved searches",
+  "snapshot": "Fictional example · revision a12bc34 · 10:00 UTC, 4 May 2026 · deployment unknown",
+  "parts": {
+    "reader": ["Reader", "Chooses a search", "Person"],
+    "panel": ["Search panel", "Displays the result", "ui/search.ts"],
+    "api": ["Search service", "Checks ownership", "server/search.ts"],
+    "store": ["Saved searches", "Stores each reader’s filters", "db/searches.sql"]
+  },
+  "rows": [
+    {
+      "id": "01", "title": "Save the current filters", "state": "Merged",
+      "source": "PR #42", "after": [],
+      "check": "Save “Open this week” and reload. The same two filters appear.",
+      "map": ["reader", "panel", "api", "store"], "change": "store",
+      "steps": [
+        ["reader", "panel", "Select Save"],
+        ["panel", "api", "Send name and filters"],
+        ["api", "store", "Write filters for this reader"],
+        ["store", "api", "Return saved ID"],
+        ["api", "panel", "Confirm save"],
+        ["panel", "reader", "Show Open this week"]
+      ]
+    },
+    {
+      "id": "02", "title": "Reopen a deleted search", "state": "Proposed",
+      "source": "Issue #43", "after": ["01"],
+      "question": "Should a missing search clear the current filters or keep them?",
+      "check": "Open a deleted bookmark. The panel explains why the search is unavailable.",
+      "map": ["reader", "panel", "api", "store"], "change": "panel",
+      "steps": [
+        ["reader", "panel", "Open bookmark"],
+        ["panel", "api", "Request saved ID"],
+        ["api", "store", "Find reader’s search"],
+        ["store", "api", "No match"],
+        ["api", "panel", "Return 404"],
+        ["panel", "reader", "Proposed · Explain missing search"]
+      ]
+    },
+    {
+      "id": "03", "title": "Check keyboard navigation", "state": "Planned",
+      "source": "Issue #44", "after": ["02"],
+      "check": "Dismiss the message with Escape. Focus returns to the search field."
+    }
+  ]
+}

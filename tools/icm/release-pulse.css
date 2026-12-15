@@ -1,0 +1,37 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f6f3; color: #1b2e30; font: 16px/1.5 system-ui; overflow-wrap: anywhere }
+main { margin: auto; max-width: 1100px; padding: 4vw 3vw }
+header, .part small, h3 { text-transform: uppercase; letter-spacing: .11em; font: bold 12px/1.5 monospace; color: #12685c }
+h1 { font-size: clamp(28px, 5vw, 44px); letter-spacing: -.04em; margin: 0 }
+p { margin: 6px 0 18px }
+nav, summary { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+nav { justify-content: space-between; margin: 25px 0 12px; font-size: 14px }
+label, aside { background: #fff0d0; color: #784300; padding: 7px 12px; border-radius: 6px }
+label, summary { cursor: pointer }
+main:has(input:checked) details:not(.call) { display: none }
+details { background: white; border: 1px solid #cdd8d5; border-radius: 12px; margin-bottom: 12px }
+summary, article { padding: 16px clamp(14px, 3vw, 28px) }
+summary { font-weight: 650 }
+summary::before { content: '+' }
+details[open] summary::before { content: '−' }
+strong { color: #12685c; font-family: monospace }
+summary span { margin-left: auto; font-size: 14px; color: #526365 }
+.call span { color: #904600 }
+article { border-top: 1px solid #dde4e2 }
+aside { margin: 12px 0 }
+h2 { font-size: 21px; margin: 18px 0 0 }
+.cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit,minmax(min(205px,100%),1fr)) }
+.part { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid #ccd7d6; border-radius: 8px; font-size: 14px }
+.changed { background: #e5f6ef; border-color: #168570 }
+code, footer { font-size: 13px; color: #405e60 }
+footer { border-top: 1px solid #cadbd7; margin-top: auto; padding-top: 8px }
+.scroll { overflow: auto }
+.sequence { display: grid; text-align: center; font-size: 14px; padding-bottom: 15px }
+.sequence b { margin: 0 4px; padding: 8px; background: #203b40; color: white; border-radius: 6px }
+i { border-left: 1px dashed #879897 }
+.message { position: relative; color: #12685c; border-bottom: 2px solid; margin: 12px 0 3px; padding: 0 8px 3px }
+.message::after { content: ''; position: absolute; bottom: -5px; border: 4px solid transparent }
+.right::after { right: 0; border-left: 8px solid currentColor }
+.left::after { left: 0; border-right: 8px solid currentColor }
+.left { color: #644997 }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }

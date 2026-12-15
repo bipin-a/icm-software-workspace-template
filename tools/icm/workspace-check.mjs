@@ -610,7 +610,7 @@ async function checkWorkspaceInternal(repositoryRoot, { projectSlug, reviewedCom
   failures.push(...await teamKitRuleFailures(repositoryRoot));
   const skills = ['human-call', 'integration-review'];
   // The typed commands are habits an adopter may drop: check each only when present.
-  for (const name of ['to-tickets', 'bro', 'ketchup', 'handoff', 'decision-ladder']) {
+  for (const name of ['to-tickets', 'bro', 'ketchup', 'handoff', 'decision-ladder', 'release-pulse']) {
     if (await pathExists(repositoryRoot, `.agents/skills/${name}`)) skills.push(name);
   }
   for (const name of skills) {
