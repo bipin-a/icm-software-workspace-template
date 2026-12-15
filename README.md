@@ -94,7 +94,7 @@ reasons to step in during agent work:
 | `/bro` | A reply is dense or full of jargon: redo it in the repository voice |
 | `/ketchup` | You've lost the thread: where we are, how we got here, what needs you |
 | `/handoff` | The chat is long or the work moves to a fresh session: leave a pointer note |
-| [`/release-pulse`](.agents/skills/release-pulse/SKILL.md) | Review a release locally, filter open decisions and trace a change through its code map and sequence diagram |
+| [`/release-pulse`](.agents/skills/release-pulse/SKILL.md) | Explore a release by table, graph or board, open decision ladders and compare current and proposed code paths |
 | `/decision-ladder` | A decision is hard to answer from what you were given: lay it out again in human-call's 12 parts |
 
 In Codex, type `$` instead of `/`. Sources and licences:

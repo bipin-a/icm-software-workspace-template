@@ -613,6 +613,12 @@ async function checkWorkspaceInternal(repositoryRoot, { projectSlug, reviewedCom
   for (const name of ['to-tickets', 'bro', 'ketchup', 'handoff', 'decision-ladder', 'release-pulse']) {
     if (await pathExists(repositoryRoot, `.agents/skills/${name}`)) skills.push(name);
   }
+  if (skills.includes('release-pulse')) {
+    for (const file of ['release-pulse.mjs', 'release-pulse.css', 'release-pulse-view.js']) {
+      const path = 'tools/icm/' + file;
+      if (!(await optionalRead(repositoryRoot, path))?.trim()) failures.push(path + ' is required by release-pulse');
+    }
+  }
   for (const name of skills) {
     failures.push(...await skillFailures(repositoryRoot, name));
   }

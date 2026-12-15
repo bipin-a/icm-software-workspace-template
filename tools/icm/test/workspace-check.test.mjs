@@ -433,3 +433,14 @@ test('the checker enforces the chosen size and the core-to-kit boundary', templa
   await writeFile(rules, `${await readFile(rules, 'utf8')}\n## 09_unknown\n`);
   assert.match((await checkWorkspace(root)).failures.join('\n'), /section 09_unknown names no stage/);
 });
+
+test('an installed release pulse requires all renderer assets', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'icm-pulse-assets-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await cp(templateRoot, root, { recursive: true, filter: path => !['.git', 'node_modules', '.icm'].includes(path.split('/').at(-1)) });
+  await mkdir(join(root, '.agents/skills/release-pulse'), { recursive: true });
+  const assets = ['release-pulse.mjs', 'release-pulse.css', 'release-pulse-view.js'];
+  for (const file of assets) await rm(join(root, 'tools/icm', file), { force: true });
+  const { failures } = await checkWorkspace(root);
+  for (const file of assets) assert.ok(failures.includes('tools/icm/' + file + ' is required by release-pulse'));
+});

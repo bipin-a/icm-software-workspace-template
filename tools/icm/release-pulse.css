@@ -1,30 +1,57 @@
 * { box-sizing: border-box }
-body { margin: 0; background: #f5f6f3; color: #1b2e30; font: 16px/1.5 system-ui; overflow-wrap: anywhere }
-main { margin: auto; max-width: 1100px; padding: 4vw 3vw }
-header, .part small, h3 { text-transform: uppercase; letter-spacing: .11em; font: bold 12px/1.5 monospace; color: #12685c }
+body { margin: 0; background: #f4f6f4; color: #1b2e30; font: 16px/1.5 system-ui; overflow-wrap: anywhere }
+main { margin: auto; max-width: 1240px; padding: 3vw }
+header, h3, .part small { text-transform: uppercase; letter-spacing: .09em; font: bold 13px/1.5 monospace; color: #116459 }
 h1 { font-size: clamp(28px, 5vw, 44px); letter-spacing: -.04em; margin: 0 }
-p { margin: 6px 0 18px }
-nav, summary { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
-nav { justify-content: space-between; margin: 25px 0 12px; font-size: 14px }
-label, aside { background: #fff0d0; color: #784300; padding: 7px 12px; border-radius: 6px }
-label, summary { cursor: pointer }
-main:has(input:checked) details:not(.call) { display: none }
-details { background: white; border: 1px solid #cdd8d5; border-radius: 12px; margin-bottom: 12px }
-summary, article { padding: 16px clamp(14px, 3vw, 28px) }
-summary { font-weight: 650 }
-summary::before { content: '+' }
-details[open] summary::before { content: '−' }
-strong { color: #12685c; font-family: monospace }
-summary span { margin-left: auto; font-size: 14px; color: #526365 }
-.call span { color: #904600 }
-article { border-top: 1px solid #dde4e2 }
-aside { margin: 12px 0 }
-h2 { font-size: 21px; margin: 18px 0 0 }
-.cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit,minmax(min(205px,100%),1fr)) }
-.part { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid #ccd7d6; border-radius: 8px; font-size: 14px }
-.changed { background: #e5f6ef; border-color: #168570 }
-code, footer { font-size: 13px; color: #405e60 }
-footer { border-top: 1px solid #cadbd7; margin-top: auto; padding-top: 8px }
+h2 { font-size: 22px; margin: 8px 0 16px }
+h3 { margin: 16px 0 8px }
+p { margin: 6px 0 12px }
+nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 20px 0 12px }
+label { margin-left: auto; cursor: pointer }
+button, summary { cursor: pointer; color: inherit; font: 600 15px/1.45 system-ui; text-align: left }
+button { background: white; border: 1px solid #c3d2cd; border-radius: 7px; padding: 8px 12px }
+button:hover { border-color: #00685e }
+button[aria-pressed=true] { background: #125d55; color: white }
+article, aside, table, .board section, .ways section, .part {
+  background: white; border: 1px solid #cedbd6; border-radius: 12px; padding: clamp(12px,2vw,24px)
+}
+article { margin: 20px 0; scroll-margin: 20px }
+aside, details, em { background: #fff3da; color: #703b02; border-color: #e1c48a }
+aside { padding: 12px 18px }
+aside button { display: block; border: 0; padding: 5px 0; background: transparent; text-decoration: underline }
+details { border-radius: 8px; padding: 14px }
+details[open] summary { margin-bottom: 16px }
+table { width: 100%; border-spacing: 0; padding: 6px 14px; text-align: left; min-width: 620px; table-layout: fixed }
+th,td { padding: 9px; font-size: 14px }
+th:first-child { width: 39% }
+td { border-top: 1px solid #dde4e2 }
+em, .part span { display: inline-block; font: 600 12px system-ui; padding: 5px 7px; border-radius: 5px; margin: 3px }
+.board, .ways { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(min(235px,100%),1fr)) }
+.board button, .column > button { display: block; width: 100%; margin: 8px 0 }
+.board h3 { margin-top: 0 }
+small, code { font-size: 13px; display: block; font-weight: 400 }
+.network { display: flex; width: max-content; min-width: 100%; position: relative; gap: 44px; padding: 10px 24px 12px 0 }
+.column { width: 220px; flex: 1; z-index: 1; display: flex; flex-direction: column; justify-content: center }
+.map .column { justify-content: flex-start }
+.network svg { position: absolute; width: 100%; height: 100%; pointer-events: none }
+path { fill: none; stroke: #829a98; stroke-width: 1.7 }
+.highlight { stroke: #105e56; stroke-width: 3 }
+.map .highlight { stroke: #b0312a; stroke-dasharray: 5 3 }
+.part { font-size: 14px; padding: 12px; margin-bottom: 12px; border-width: 2px }
+.part b { display: block; margin: 4px 0; font-size: 16px }
+.part.active { border-color: #1b746d }
+.Proposed { border-style: dashed; background: #f5f2ff }
+.Removed { background: #fff2ed }
+.part footer { border-top: 1px solid #cadbd7; margin-top: 10px; padding-top: 8px }
+footer button { padding: 4px 9px; margin: 2px }
+.cause { color: #902920; background: #ffe0dc }
+.fix { color: #144c88; background: #deeefe }
+.also { color: #694000; background: #ffefc5 }
+.visible { color: #105c42; background: #d7f5e6 }
+@media(max-width:600px) {
+  label { margin: 4px 0; width: 100% }
+  article { font-size: 15px }
+}
 .scroll { overflow: auto }
 .sequence { display: grid; text-align: center; font-size: 14px; padding-bottom: 15px }
 .sequence b { margin: 0 4px; padding: 8px; background: #203b40; color: white; border-radius: 6px }
